@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "$0")/.."
+
+echo "==> Running ruff format"
+rye run ruff format .
+
+echo "==> Running ruff fix"
+rye run ruff check --fix .
+
+echo "==> Running format docs"
+rye run python scripts/utils/ruffen-docs.py README.md api.md
+
+echo "==> Running ruff format again"
+rye run ruff format .

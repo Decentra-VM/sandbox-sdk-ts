@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+
+# Start a Prism mock server against the OpenAPI spec
+npx prism mock "$@"

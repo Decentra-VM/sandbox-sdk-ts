@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "$0")/.."
+
+echo "==> Running ruff check"
+rye run ruff check .
+
+echo "==> Running typecheck"
+rye run pyright
+
+echo "==> Running mypy"
+rye run mypy .
+
+echo "==> Checking importable"
+rye run python -c 'import dvm_sdk'
